@@ -1,0 +1,6 @@
+data:
+  name: cicids2017
+  known: [Normal, Bot, BruteForce, DoS, Infiltration]
+  unknown: [PortScan, WebAttack]
+  # Total 37,126 as in the paper.
+  class_counts: {Normal: 12000, Bot: 2500, BruteForce: 3000, DoS: 10000, Infiltration: 500, PortScan: 6126, WebAttack: 3000}

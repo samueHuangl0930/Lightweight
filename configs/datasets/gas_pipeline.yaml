@@ -1,0 +1,8 @@
+data:
+  name: gas_pipeline
+  known: [Normal, CMRI, MSCI, MPCI, MFCI, DoS]
+  unknown: [NMRI, Recon]
+  # Total 50,205 as in the paper.
+  class_counts: {Normal: 15000, NMRI: 3000, CMRI: 10000, MSCI: 3000, MPCI: 7205, MFCI: 3000, DoS: 3000, Recon: 6000}
+# Fig. 8: unknown attacks are added in reverse order starting from Recon.
+openness_unknown_orders: [Recon, DoS, MFCI, MPCI, MSCI]

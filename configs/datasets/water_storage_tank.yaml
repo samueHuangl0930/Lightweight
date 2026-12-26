@@ -1,0 +1,6 @@
+data:
+  name: water_storage_tank
+  known: [Normal, MSCI, MPCI, MFCI, DoS]
+  unknown: [NMRI, CMRI, Recon]
+  # Total 57,000 as in the paper.
+  class_counts: {Normal: 15000, NMRI: 7000, CMRI: 8000, MSCI: 5000, MPCI: 5000, MFCI: 4000, DoS: 4000, Recon: 9000}

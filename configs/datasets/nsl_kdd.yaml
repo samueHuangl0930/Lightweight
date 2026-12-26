@@ -1,0 +1,6 @@
+data:
+  name: nsl_kdd
+  known: [Normal, DoS, Probe, R2L]        # Table I
+  unknown: [U2R]
+  # Totals match the paper (29,000); the per-class split is not published.
+  class_counts: {Normal: 10000, DoS: 8000, Probe: 5000, R2L: 4000, U2R: 2000}

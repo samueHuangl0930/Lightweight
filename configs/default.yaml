@@ -1,0 +1,51 @@
+# Shared settings. [paper] = value stated in the paper; [ours] = the paper does not give it.
+# Any key can be overridden by a dataset file or by `--set section.key=value`.
+seeds: [0, 1, 2]                # [ours]
+device: auto                    # auto | cpu | cuda
+
+data:
+  root: data/raw
+  test_size: 0.3                # [paper] 70/30 split
+  # [paper] Balance first, then split. SMOTE neighbours of test rows can therefore reach the
+  # training set. Set to false for the leak-free protocol (split first, SMOTE on train only).
+  resample_before_split: true
+  scale_quantiles: [0.005, 0.995]   # [ours] robust min-max, fitted on known training rows
+  clip_margin: 1.0                  # [ours] scaled values are clipped to [-margin, 1 + margin]
+
+model:
+  encoder_hidden: [64, 32]      # [paper] decoder mirrors it
+  latent_dim: 16                # [ours]
+  teacher_hidden: [128, 128, 128, 128]   # [paper]
+  student_hidden: 128           # [paper] 128 -> n_classes -> n_classes
+
+train:
+  epochs: 100                   # [paper]
+  batch_size: 512               # [paper]
+  lr: 0.001                     # [paper]
+  kl_weight: 0.001              # [ours] lambda in Eq. (7)
+
+evt:
+  rule: mef_threshold           # [paper] mef_threshold (Algorithm 1: r >= u) | gpd_quantile
+  per_class: false              # one global threshold, or one per predicted class
+  tail_min: 0.01                # [ours] search range for the tail fraction above u
+  tail_max: 0.15                # [ours]
+  min_r2: 0.95                  # [ours] linearity required of the mean excess plot
+  risk: 0.01                    # [ours] only used by gpd_quantile
+
+update:
+  temperature: 2.0              # [paper]
+  alpha: 0.5                    # [ours] weight of the soft-label loss in Eq. (16)
+  init_from_teacher: true       # [paper] "adjust M_s through fine-tuning M_t"
+  samples_per_class: 1000       # [paper] Algorithm 2 (used by `incremental`)
+  sampling_ratios: [0.5, 1.0]   # [paper] Table V
+
+baselines:
+  openmax_hidden: [64]          # "shallow neural network"
+  openmax_tail: 20
+  openmax_alpha: 3
+  evm_tail: 50
+  evm_cover: 0.5
+  evm_max_per_class: 4000
+  evm_known_reject: 0.05        # held-out known samples rejected at the chosen threshold
+
+openness_unknown_orders: []     # set by the dataset file that runs the Fig. 8 sweep
