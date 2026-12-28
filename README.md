@@ -40,6 +40,7 @@ uv run openset-ids report        # 產生 results/REPORT.md，與論文數值並
 | `run update` | 表 II、V |
 | `run ablation` | 表 VI、VII |
 | `run incremental` | 圖 1(d)：未知攻擊逐一出現、逐次更新 |
+| `run calibrate` | 論文沒有；只用訓練資料選擇 EVT 門檻規則 |
 
 計時的實驗（`update`、`ablation`）執行時請勿同時跑其他 GPU 工作。
 

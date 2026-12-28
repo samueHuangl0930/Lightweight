@@ -29,9 +29,10 @@ def classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, 
 def open_set_metrics(y_true: np.ndarray, pred: Prediction, n_known: int) -> dict[str, float]:
     """Eq. (17)-(21) with "unknown" as the positive class, plus (n+1)-class metrics.
 
-    By Eq. (19) and (21) recall and TPR are the same number, but Table IV of the paper lists
-    different values for them, so its accuracy to F1 columns probably follow another
-    definition. The ``multi_*`` metrics cover the likeliest one.
+    Table IV of the paper does not use the binary definition. In all 16 of its rows
+    AUC = (TPR + 1 - FPR) / 2, FPR is close to (1 - accuracy) / n, and the mean diagonal of
+    Fig. 6 matches the recall. Those are one-vs-rest averages over the n+1 classes, computed
+    from hard labels. The ``multi_*`` metrics follow that definition.
     """
     truth = y_true == n_known
     flagged = pred.labels == n_known
@@ -51,6 +52,10 @@ def open_set_metrics(y_true: np.ndarray, pred: Prediction, n_known: int) -> dict
     fpr, tprs, _ = roc_curve(truth, pred.scores)
     out["tpr_at_5fpr"] = float(tprs[fpr <= 0.05].max())
     multi = classification_metrics(y_true, pred.labels)
+    multi["fpr"] = float(np.mean([
+        np.mean(pred.labels[y_true != c] == c) for c in np.unique(y_true)
+    ]))
+    multi["auc"] = (multi["recall"] + 1 - multi["fpr"]) / 2
     return out | {f"multi_{k}": v for k, v in multi.items()}
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import random
 from collections.abc import Callable, Iterable
 
@@ -33,10 +34,15 @@ def fit(
     cfg: TrainConfig,
 ) -> list[float]:
     """Minimise ``loss_fn(*batch)`` with Adam and return the mean loss of each epoch."""
+    if cfg.lr_schedule not in ("cosine", "constant"):
+        raise ValueError(f"Unknown learning rate schedule: {cfg.lr_schedule}")
     optimizer = torch.optim.Adam(parameters, lr=cfg.lr)
     n, device = len(tensors[0]), tensors[0].device
     history = []
-    for _ in range(cfg.epochs):
+    for epoch in range(cfg.epochs):
+        if cfg.lr_schedule == "cosine":
+            for group in optimizer.param_groups:
+                group["lr"] = cfg.lr * 0.5 * (1 + math.cos(math.pi * epoch / cfg.epochs))
         total = torch.zeros((), device=device)
         for index in torch.randperm(n, device=device).split(cfg.batch_size):
             loss = loss_fn(*(t[index] for t in tensors))

@@ -53,7 +53,7 @@ def main(argv=None) -> None:
 
     p = commands.add_parser("run", help="run an experiment")
     p.add_argument("experiment", choices=["all", "open-set", "openness", "update", "ablation",
-                                          "incremental"])
+                                          "incremental", "calibrate"])
     p.add_argument("--dataset", nargs="*", choices=list(DATASETS), help="default: all four")
     p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
                    help="override config values, e.g. train.epochs=5 seeds=[0]")

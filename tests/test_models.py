@@ -59,5 +59,5 @@ def test_student_bottleneck_keeps_learning():
     for seed in range(6):
         seed_everything(seed)
         X = 3 * torch.eye(16)[y] + 0.1 * torch.randn(600, 16)
-        net = train_classifier(StudentHead(16, 128, 4), X, y, TrainConfig(60, 128, 1e-3, 0.0))
+        net = train_classifier(StudentHead(16, 128, 4), X, y, TrainConfig(120, 128, 1e-3, 0.0))
         assert (net(X).argmax(1) == y).float().mean() > 0.95

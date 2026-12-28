@@ -1,6 +1,7 @@
 data:
   name: nsl_kdd
-  known: [Normal, DoS, Probe, R2L]        # Table I
-  unknown: [U2R]
+  # Fig. 4 and 6, which match Table IV. Table I lists U2R as the unknown attack instead.
+  known: [Normal, DoS, R2L, U2R]
+  unknown: [Probe]
   # Totals match the paper (29,000); the per-class split is not published.
   class_counts: {Normal: 10000, DoS: 8000, Probe: 5000, R2L: 4000, U2R: 2000}

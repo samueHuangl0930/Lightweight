@@ -21,14 +21,17 @@ model:
 train:
   epochs: 100                   # [paper]
   batch_size: 512               # [paper]
-  lr: 0.001                     # [paper]
+  lr: 0.001                     # [paper] initial learning rate
+  # [ours] Without decay the loss sometimes spikes in the last epoch and ruins the model.
+  lr_schedule: cosine           # cosine | constant
   kl_weight: 0.001              # [ours] lambda in Eq. (7)
 
 evt:
   rule: mef_threshold           # [paper] mef_threshold (Algorithm 1: r >= u) | gpd_quantile
-  per_class: false              # one global threshold, or one per predicted class
+  # The next two were chosen with `openset-ids run calibrate`, on training data only.
+  per_class: true               # one threshold per predicted class, or a global one
   tail_min: 0.01                # [ours] search range for the tail fraction above u
-  tail_max: 0.15                # [ours]
+  tail_max: 0.05                # [ours]
   min_r2: 0.95                  # [ours] linearity required of the mean excess plot
   risk: 0.01                    # [ours] only used by gpd_quantile
 

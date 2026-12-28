@@ -1,6 +1,8 @@
 data:
   name: cicids2017
-  known: [Normal, Bot, BruteForce, DoS, Infiltration]
-  unknown: [PortScan, WebAttack]
+  # Fig. 4 and 6, which match Table IV. Table I lists PortScan and WebAttack as unknown.
+  known: [Normal, BruteForce, DoS, PortScan, WebAttack]
+  unknown: [Bot, Infiltration]
   # Total 37,126 as in the paper.
-  class_counts: {Normal: 12000, Bot: 2500, BruteForce: 3000, DoS: 10000, Infiltration: 500, PortScan: 6126, WebAttack: 3000}
+  # Unknown attacks share their total in proportion to the raw data.
+  class_counts: {Normal: 12000, Bot: 2946, BruteForce: 3000, DoS: 10000, Infiltration: 54, PortScan: 6126, WebAttack: 3000}

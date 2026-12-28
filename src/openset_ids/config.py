@@ -38,6 +38,7 @@ class TrainConfig:
     batch_size: int
     lr: float
     kl_weight: float
+    lr_schedule: str = "cosine"
 
 
 @dataclass

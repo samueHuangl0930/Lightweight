@@ -54,17 +54,18 @@ def write_report(root: Path) -> Path:
                        "known_recall": "Recall", "known_f1": "F1"},
                       lambda d, m: ref["table3"][d][m])
         out += ["## Unknown attack recognition (Table IV)", "",
-                "Accuracy and F1 are over the n+1 classes (macro F1), TPR, FPR and AUC are "
-                "known vs. unknown.", ""]
+                "One-vs-rest averages over the n+1 classes, the definition Table IV follows "
+                "(docs/REPRODUCTION_NOTES.md). TPR is not the detection rate of unknown "
+                "attacks; that is listed further below.", ""]
         out += _table(frame, ["dataset", "method"],
-                      {"multi_accuracy": "Accuracy", "multi_f1": "F1", "tpr": "TPR",
-                       "fpr": "FPR", "auc": "AUC"},
+                      {"multi_accuracy": "Accuracy", "multi_f1": "F1", "multi_recall": "TPR",
+                       "multi_fpr": "FPR", "multi_auc": "AUC"},
                       lambda d, m: ref["table4"][d][m])
-        out += ["Binary metrics exactly as defined by Eq. (17)-(20); no paper values, see "
-                "docs/REPRODUCTION_NOTES.md:", ""]
+        out += ["Binary metrics, unknown vs. known, as defined by Eq. (17)-(21); the paper "
+                "does not report them:", ""]
         out += _table(frame, ["dataset", "method"],
                       {"accuracy": "Accuracy", "precision": "Precision", "f1": "F1",
-                       "tpr_at_5fpr": "TPR at 5% FPR"})
+                       "tpr": "TPR", "fpr": "FPR", "auc": "AUC", "tpr_at_5fpr": "TPR at 5% FPR"})
         out += ["Share of unknown attacks identified by the proposed method (Fig. 6):", ""]
         out += _table(frame[frame.method == "Proposed"], ["dataset", "method"],
                       {"tpr": "Identified"}, lambda d, m: [ref["fig6_unknown_recall"][d]])
